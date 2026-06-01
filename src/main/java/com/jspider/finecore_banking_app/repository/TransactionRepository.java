@@ -13,6 +13,8 @@ public interface TransactionRepository extends JpaRepository<Transaction, Long>{
 	@Query("SELECT t FROM Transaction t WHERE " +
 	           "t.senderAccount.accountNumber = :accNo OR " +
 	           "t.receiverAccount.accountNumber = :accNo " +
-	           "ORDER BY t.createAt DESC")
+	           "ORDER BY t.createdAt DESC")
 	List<Transaction> findTop10AccountNumber(@Param("accNo") String accNo);
+	
+	List<Transaction> findBySenderAccount_Id(Long accountId);
 }

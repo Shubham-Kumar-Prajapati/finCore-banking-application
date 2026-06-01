@@ -52,11 +52,11 @@ public class Transaction {
 	private String description;
 	private String status;
 	
-	private LocalDateTime createAt;
+	private LocalDateTime createdAt;
 	
 	@PrePersist
 	protected void onCreate() {
-		createAt = LocalDateTime.now();
+		createdAt = LocalDateTime.now();
 		transactionId = "TXN"+System.currentTimeMillis();
 	}
 	

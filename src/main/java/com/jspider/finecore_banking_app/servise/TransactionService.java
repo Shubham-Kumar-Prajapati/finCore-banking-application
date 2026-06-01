@@ -30,7 +30,7 @@ public class TransactionService {
 		Account receiver = accountRepository
 				.findByAccountNumber(req.getToAccountNumber())
 				.orElseThrow(()-> new RuntimeException("Receiver account not found"));
-		
+
 		if(sender.getBalance().compareTo(req.getAmount())<0) {
 			return ApiResponse.error("Insufficient balance");
 		}
@@ -61,5 +61,10 @@ public class TransactionService {
 	
 	public List<Transaction> getMiniStatement(String accountNumber){
 		return transactionRepository.findTop10AccountNumber(accountNumber);
+	}
+	
+	public List<Transaction> getTransactionsByAccountId(Long accountId) {
+
+	    return transactionRepository.findBySenderAccount_Id(accountId);
 	}
 }
